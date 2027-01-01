@@ -51,7 +51,7 @@ sudo apt install tcpdump tshark
 git clone https://github.com/mueedmak/water-plant-soc-lab.git
 cd water-plant-soc-lab
 sudo python3 run_lab.py .
-sudo chown -R $USER evidence
+sudo chown -R "$(id -u)" evidence
 python3 evaluate.py "evidence/$(cat latest-run.txt)"
 python3 correlate.py "evidence/$(cat latest-run.txt)"
 ```
