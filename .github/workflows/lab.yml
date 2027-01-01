@@ -1,0 +1,22 @@
+name: lab
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -v test_controls
+  full-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tcpdump and tshark
+        run: sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq tcpdump tshark
+      - name: Run the baseline and the three attacks
+        run: sudo python3 run_lab.py . && sudo chown -R "$USER" evidence
+      - name: Check the rules caught each attack and nothing in the baseline
+        run: python3 evaluate.py "evidence/$(cat latest-run.txt)"
+      - name: Match packets to log entries
+        run: python3 correlate.py "evidence/$(cat latest-run.txt)"

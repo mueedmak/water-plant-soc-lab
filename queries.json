@@ -1,0 +1,5 @@
+{
+  "SOC-01 Remote login failures": "event_type=authentication outcome=failure | sort 0 _time | streamstats time_window=60s count as failures by run_id actor source_ip | where failures>=3 | stats max(failures) as failures earliest(_time) as first_detection by run_id actor source_ip",
+  "SOC-02 Unexpected setpoint change": "event_type=operator_action action=setpoint_change outcome=applied | where (role!=\"operator\" AND role!=\"maintenance\") OR abs(delta)>1 | table _time run_id actor role source_ip old_value new_value delta outcome",
+  "SOC-03 Sensor integrity mismatch": "event_type=telemetry | eval discrepancy=abs(ph-reference_ph) | where discrepancy>0.5 | table _time run_id asset ph reference_ph discrepancy"
+}

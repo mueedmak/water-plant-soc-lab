@@ -1,0 +1,51 @@
+{
+  "method": "Independent Python reference evaluation; actual Splunk results exported separately.",
+  "event_counts": {
+    "telemetry": 36,
+    "authentication": 8,
+    "operator_action": 2,
+    "maintenance": 3,
+    "sensor_configuration": 1
+  },
+  "incident_detection": "3/3",
+  "baseline_false_positive_alerts": 0,
+  "cases": [
+    {
+      "scenario": "01-baseline",
+      "events": 13,
+      "expected_rule": null,
+      "detected": true,
+      "alert_events": 0,
+      "first_matching_alert": null,
+      "delay_from_scenario_start_seconds": null
+    },
+    {
+      "scenario": "02-remote-access",
+      "events": 9,
+      "expected_rule": "SOC-01",
+      "detected": true,
+      "alert_events": 1,
+      "first_matching_alert": "2026-11-14T14:30:49.741+00:00",
+      "delay_from_scenario_start_seconds": 1.011
+    },
+    {
+      "scenario": "03-setpoint-change",
+      "events": 10,
+      "expected_rule": "SOC-02",
+      "detected": true,
+      "alert_events": 1,
+      "first_matching_alert": "2026-11-14T14:30:53.386+00:00",
+      "delay_from_scenario_start_seconds": 0.001
+    },
+    {
+      "scenario": "04-sensor-tampering",
+      "events": 9,
+      "expected_rule": "SOC-03",
+      "detected": true,
+      "alert_events": 8,
+      "first_matching_alert": "2026-11-14T14:31:05.589+00:00",
+      "delay_from_scenario_start_seconds": 0.524
+    }
+  ],
+  "limitations": "One deterministic run, not a statistical accuracy estimate. Delay is event-time rule eligibility, not SIEM scheduling latency."
+}

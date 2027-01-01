@@ -1,0 +1,13 @@
+[
+  {
+    "_time": "2026-11-14 19:30:53.386 Pakistan Standard Time",
+    "run_id": "20261114T143039Z",
+    "actor": "viewer",
+    "role": "viewer",
+    "source_ip": "127.0.0.3",
+    "old_value": "7.2",
+    "new_value": "9.5",
+    "delta": "2.3",
+    "outcome": "applied"
+  }
+]

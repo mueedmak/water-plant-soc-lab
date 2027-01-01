@@ -1,0 +1,66 @@
+[
+  {
+    "_time": "2026-11-14 19:31:13.303 Pakistan Standard Time",
+    "run_id": "20261114T143039Z",
+    "asset": "plc-01",
+    "ph": "9.8",
+    "reference_ph": "7.2",
+    "discrepancy": "2.6"
+  },
+  {
+    "_time": "2026-11-14 19:31:12.301 Pakistan Standard Time",
+    "run_id": "20261114T143039Z",
+    "asset": "plc-01",
+    "ph": "9.8",
+    "reference_ph": "7.2",
+    "discrepancy": "2.6"
+  },
+  {
+    "_time": "2026-11-14 19:31:11.293 Pakistan Standard Time",
+    "run_id": "20261114T143039Z",
+    "asset": "plc-01",
+    "ph": "9.8",
+    "reference_ph": "7.2",
+    "discrepancy": "2.6"
+  },
+  {
+    "_time": "2026-11-14 19:31:10.290 Pakistan Standard Time",
+    "run_id": "20261114T143039Z",
+    "asset": "plc-01",
+    "ph": "9.8",
+    "reference_ph": "7.2",
+    "discrepancy": "2.6"
+  },
+  {
+    "_time": "2026-11-14 19:31:09.286 Pakistan Standard Time",
+    "run_id": "20261114T143039Z",
+    "asset": "plc-01",
+    "ph": "9.8",
+    "reference_ph": "7.2",
+    "discrepancy": "2.6"
+  },
+  {
+    "_time": "2026-11-14 19:31:07.596 Pakistan Standard Time",
+    "run_id": "20261114T143039Z",
+    "asset": "plc-01",
+    "ph": "9.8",
+    "reference_ph": "7.2",
+    "discrepancy": "2.6"
+  },
+  {
+    "_time": "2026-11-14 19:31:06.592 Pakistan Standard Time",
+    "run_id": "20261114T143039Z",
+    "asset": "plc-01",
+    "ph": "9.8",
+    "reference_ph": "7.2",
+    "discrepancy": "2.6"
+  },
+  {
+    "_time": "2026-11-14 19:31:05.589 Pakistan Standard Time",
+    "run_id": "20261114T143039Z",
+    "asset": "plc-01",
+    "ph": "9.8",
+    "reference_ph": "7.2",
+    "discrepancy": "2.6"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "event_type": "authentication",
+    "count": "8"
+  },
+  {
+    "event_type": "maintenance",
+    "count": "3"
+  },
+  {
+    "event_type": "operator_action",
+    "count": "2"
+  },
+  {
+    "event_type": "sensor_configuration",
+    "count": "1"
+  },
+  {
+    "event_type": "telemetry",
+    "count": "36"
+  }
+]

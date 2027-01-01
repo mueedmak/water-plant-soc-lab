@@ -1,0 +1,10 @@
+{
+  "exact_response_log_matches": 32,
+  "captures": {
+    "01-baseline.pcap": 9,
+    "02-remote-access.pcap": 4,
+    "03-setpoint-change.pcap": 10,
+    "04-sensor-tampering.pcap": 9
+  },
+  "method": "Exact JSON object and event_id match between response packet and server log; packet frame numbers retained."
+}

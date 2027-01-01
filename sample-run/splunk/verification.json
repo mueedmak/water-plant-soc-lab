@@ -1,0 +1,13 @@
+{
+  "run_id": "20261114T143039Z",
+  "source_events": 50,
+  "indexed_events": 50,
+  "rules": {
+    "SOC-01 Remote login failures": 1,
+    "SOC-02 Unexpected setpoint change": 1,
+    "SOC-03 Sensor integrity mismatch": 8
+  },
+  "baseline_false_positive_rows": 0,
+  "verified_in": "Splunk REST search jobs/export",
+  "all_primary_rules_returned_results": true
+}

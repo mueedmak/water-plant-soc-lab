@@ -1,0 +1,9 @@
+[
+  {
+    "run_id": "20261114T143039Z",
+    "actor": "operator",
+    "source_ip": "127.0.0.3",
+    "failures": "4",
+    "first_detection": "1794666649.741"
+  }
+]

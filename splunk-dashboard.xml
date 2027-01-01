@@ -1,0 +1,32 @@
+<form version="1.1" theme="dark"><label>Water Treatment Plant SOC</label><description>Controlled Kali VM laboratory • synthetic plant • real HTTP exchanges, audit logs and packet captures. Reference pH is a simulation oracle, not an independently calibrated physical sensor.</description>
+<fieldset submitButton="false"><input type="time" token="window"><label>Evidence time</label><default><earliest>0</earliest><latest>now</latest></default></input><input type="text" token="run"><label>Run ID (* = all)</label><default>*</default></input></fieldset>
+<row><panel><title>Observed telemetry events</title><single><search><query>index=water_soc sourcetype=water:soc run_id="$run$" event_type=telemetry | stats count</query><earliest>$window.earliest$</earliest><latest>$window.latest$</latest></search>
+</single></panel></row>
+<row><panel><title>Authentication outcomes</title><table><search><query>index=water_soc sourcetype=water:soc run_id="$run$" event_type=authentication | stats count by actor source_ip outcome approved_source</query><earliest>$window.earliest$</earliest><latest>$window.latest$</latest></search>
+<option name="count">10</option>
+</table></panel></row>
+<row><panel><title>pH: reported, reference and target</title><chart><search><query>index=water_soc sourcetype=water:soc run_id="$run$" event_type=telemetry | timechart span=1s max(ph) as Reported_pH max(reference_ph) as Reference_pH max(ph_setpoint) as Target_pH</query><earliest>$window.earliest$</earliest><latest>$window.latest$</latest></search>
+<option name="charting.chart">line</option><option name="charting.legend.placement">bottom</option>
+</chart></panel></row>
+<row><panel><title>Tank level and flow</title><chart><search><query>index=water_soc sourcetype=water:soc run_id="$run$" event_type=telemetry | timechart span=1s avg(tank_level_pct) as Tank_level_pct avg(flow_l_min) as Flow_L_min</query><earliest>$window.earliest$</earliest><latest>$window.latest$</latest></search>
+<option name="charting.chart">line</option><option name="charting.legend.placement">bottom</option>
+</chart></panel></row>
+<row><panel><title>SOC-01 Remote login failures</title><table><search><query>index=water_soc sourcetype=water:soc run_id="$run$" event_type=authentication outcome=failure | sort 0 _time | streamstats time_window=60s count as failures by run_id actor source_ip | where failures&gt;=3 | stats max(failures) as failures earliest(_time) as first_detection by run_id actor source_ip</query><earliest>$window.earliest$</earliest><latest>$window.latest$</latest></search>
+<option name="count">10</option>
+</table></panel></row>
+<row><panel><title>SOC-02 Unexpected setpoint change</title><table><search><query>index=water_soc sourcetype=water:soc run_id="$run$" event_type=operator_action action=setpoint_change outcome=applied | where (role!="operator" AND role!="maintenance") OR abs(delta)&gt;1 | table _time run_id actor role source_ip old_value new_value delta outcome</query><earliest>$window.earliest$</earliest><latest>$window.latest$</latest></search>
+<option name="count">10</option>
+</table></panel></row>
+<row><panel><title>SOC-03 Sensor integrity mismatch</title><table><search><query>index=water_soc sourcetype=water:soc run_id="$run$" event_type=telemetry | eval discrepancy=abs(ph-reference_ph) | where discrepancy&gt;0.5 | table _time run_id asset ph reference_ph discrepancy</query><earliest>$window.earliest$</earliest><latest>$window.latest$</latest></search>
+<option name="count">10</option>
+</table></panel></row>
+<row><panel><title>Successful access from unapproved source</title><table><search><query>index=water_soc sourcetype=water:soc run_id="$run$" event_type=authentication outcome=success approved_source=false | table _time actor source_ip outcome</query><earliest>$window.earliest$</earliest><latest>$window.latest$</latest></search>
+<option name="count">10</option>
+</table></panel></row>
+<row><panel><title>Out-of-range process values (6.5–8.5 lab limits)</title><table><search><query>index=water_soc sourcetype=water:soc run_id="$run$" event_type=telemetry | where ph&lt;6.5 OR ph&gt;8.5 | table _time asset ph reference_ph ph_setpoint</query><earliest>$window.earliest$</earliest><latest>$window.latest$</latest></search>
+<option name="count">10</option>
+</table></panel></row>
+<row><panel><title>Audit trail: operator and sensor actions</title><table><search><query>index=water_soc sourcetype=water:soc run_id="$run$" event_type=operator_action OR event_type=sensor_configuration | table _time actor role action old_value new_value allowed_by_policy outcome</query><earliest>$window.earliest$</earliest><latest>$window.latest$</latest></search>
+<option name="count">10</option>
+</table></panel></row>
+</form>
