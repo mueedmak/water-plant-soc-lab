@@ -16,6 +16,10 @@ def detect(events):
         if kind=='telemetry' and abs(e['ph']-e['reference_ph'])>.5:
             alerts.append({'rule':'SOC-03','timestamp':e['timestamp'],'event_id':e['event_id'],'reason':'reported and reference pH disagree by >0.5'})
     return alerts
+def tshark(cmd):
+    result=subprocess.run(cmd,capture_output=True,text=True)
+    if result.returncode:raise SystemExit('tshark failed: '+result.stderr.strip())
+    return result.stdout
 def main():
     p=argparse.ArgumentParser();p.add_argument('run');a=p.parse_args();folder=Path(a.run)
     events=[json.loads(x) for x in (folder/'events.jsonl').read_text().splitlines()]
@@ -38,12 +42,10 @@ def main():
     for capture in folder.glob('*.pcap'):
         base=['tshark','-r',str(capture),'-d','tcp.port==18080,http']
         fields=['frame.number','frame.time_epoch','ip.src','ip.dst','tcp.stream','http.request.method','http.request.uri','http.response.code','http.file_data']
-        cmd=base+['-Y','http','-T','fields','-E','header=y','-E','separator=\t','-E','quote=d']
+        cmd=base+['-Y','http','-T','fields','-E','header=y','-E','separator=/t','-E','quote=d']
         for field in fields:cmd+=['-e',field]
-        result=subprocess.run(cmd,capture_output=True,text=True,check=True)
-        capture.with_suffix('.http.tsv').write_text(result.stdout)
-        result=subprocess.run(base+['-Y','http','-V'],capture_output=True,text=True,check=True)
-        capture.with_suffix('.analysis.txt').write_text(result.stdout)
+        capture.with_suffix('.http.tsv').write_text(tshark(cmd))
+        capture.with_suffix('.analysis.txt').write_text(tshark(base+['-Y','http','-V']))
     print(json.dumps(out,indent=2))
     if not all(r['detected'] for r in results):raise SystemExit('Evaluation failed')
 if __name__=='__main__':main()
